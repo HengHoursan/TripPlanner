@@ -1,0 +1,5 @@
+com.example.common.security.ResourceServerSecurityConfig
+com.example.common.exception.GlobalExceptionHandler
+com.example.common.config.CommonRabbitMQConfig
+com.example.common.config.CommonMinioConfig
+com.example.common.config.CommonRestClientConfig

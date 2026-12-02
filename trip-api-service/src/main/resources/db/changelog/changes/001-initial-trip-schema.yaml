@@ -1,0 +1,198 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-trips-table
+      author: tripplanner
+      changes:
+        - createTable:
+            tableName: trips
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: VARCHAR(36)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: destination
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: budget
+                  type: NUMERIC(12, 2)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP WITH TIME ZONE
+                  constraints:
+                    nullable: false
+        - createIndex:
+            indexName: idx_trips_user_id
+            tableName: trips
+            columns:
+              - column:
+                  name: user_id
+
+  - changeSet:
+      id: 002-create-itinerary-days-table
+      author: tripplanner
+      changes:
+        - createTable:
+            tableName: itinerary_days
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: trip_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: day_number
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: day_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: itinerary_days
+            baseColumnNames: trip_id
+            constraintName: fk_itinerary_days_trip
+            referencedTableName: trips
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addUniqueConstraint:
+            tableName: itinerary_days
+            columnNames: trip_id, day_number
+            constraintName: uq_itinerary_trip_day
+        - createIndex:
+            indexName: idx_itinerary_days_trip_id
+            tableName: itinerary_days
+            columns:
+              - column:
+                  name: trip_id
+
+  - changeSet:
+      id: 003-create-activities-table
+      author: tripplanner
+      changes:
+        - createTable:
+            tableName: activities
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: itinerary_day_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: location_name
+                  type: VARCHAR(255)
+              - column:
+                  name: start_time
+                  type: TIME
+              - column:
+                  name: end_time
+                  type: TIME
+              - column:
+                  name: cost
+                  type: NUMERIC(10, 2)
+              - column:
+                  name: notes
+                  type: TEXT
+        - addForeignKeyConstraint:
+            baseTableName: activities
+            baseColumnNames: itinerary_day_id
+            constraintName: fk_activities_itinerary_day
+            referencedTableName: itinerary_days
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            indexName: idx_activities_day_id
+            tableName: activities
+            columns:
+              - column:
+                  name: itinerary_day_id
+
+  - changeSet:
+      id: 004-create-expenses-table
+      author: tripplanner
+      changes:
+        - createTable:
+            tableName: expenses
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: trip_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: amount
+                  type: NUMERIC(10, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: expense_date
+                  type: DATE
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: expenses
+            baseColumnNames: trip_id
+            constraintName: fk_expenses_trip
+            referencedTableName: trips
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - createIndex:
+            indexName: idx_expenses_trip_id
+            tableName: expenses
+            columns:
+              - column:
+                  name: trip_id

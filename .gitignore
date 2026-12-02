@@ -1,0 +1,35 @@
+HELP.md
+target/
+**/target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs and environment
+*.log
+.env
+.env.local
+
+# Docker & PostgreSQL volume data
+.postgres-data/
+
+# STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# VS Code
+.vscode/
+
+# Frontend (for future phase)
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,107 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-travel-styles-table
+      author: tripplanner
+      changes:
+        - createTable:
+            tableName: travel_styles
+            columns:
+              - column:
+                  name: id
+                  type: VARCHAR(20)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: room_per_night
+                  type: NUMERIC(10, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: food_per_person_per_day
+                  type: NUMERIC(10, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: local_rides_per_day
+                  type: NUMERIC(10, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: TEXT
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 006-seed-travel-styles
+      author: tripplanner
+      changes:
+        - insert:
+            tableName: travel_styles
+            columns:
+              - column:
+                  name: id
+                  value: budget
+              - column:
+                  name: name
+                  value: Budget
+              - column:
+                  name: room_per_night
+                  valueNumeric: 14.00
+              - column:
+                  name: food_per_person_per_day
+                  valueNumeric: 9.00
+              - column:
+                  name: local_rides_per_day
+                  valueNumeric: 6.00
+              - column:
+                  name: description
+                  value: Guesthouse, street food, shared tuk-tuks
+        - insert:
+            tableName: travel_styles
+            columns:
+              - column:
+                  name: id
+                  value: mid
+              - column:
+                  name: name
+                  value: Comfort
+              - column:
+                  name: room_per_night
+                  valueNumeric: 38.00
+              - column:
+                  name: food_per_person_per_day
+                  valueNumeric: 20.00
+              - column:
+                  name: local_rides_per_day
+                  valueNumeric: 12.00
+              - column:
+                  name: description
+                  value: 3-star hotel, local restaurants, private tuk-tuk
+        - insert:
+            tableName: travel_styles
+            columns:
+              - column:
+                  name: id
+                  value: lux
+              - column:
+                  name: name
+                  value: Premium
+              - column:
+                  name: room_per_night
+                  valueNumeric: 95.00
+              - column:
+                  name: food_per_person_per_day
+                  valueNumeric: 42.00
+              - column:
+                  name: local_rides_per_day
+                  valueNumeric: 30.00
+              - column:
+                  name: description
+                  value: 4-5 star hotel, nice dining, private car

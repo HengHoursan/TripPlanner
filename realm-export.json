@@ -1,0 +1,115 @@
+{
+  "id": "tripplanner",
+  "realm": "tripplanner",
+  "displayName": "TripPlanner Platform",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "loginWithEmailAllowed": true,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "USER",
+        "description": "Standard traveler user role"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Platform administrator role"
+      }
+    ]
+  },
+  "defaultRoles": [
+    "USER"
+  ],
+  "clients": [
+    {
+      "clientId": "tripplanner-frontend",
+      "name": "TripPlanner Frontend Web App",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://localhost:3000/*",
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "+"
+      ]
+    },
+    {
+      "clientId": "tripplanner-backend",
+      "name": "TripPlanner Backend Resource Server",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": true,
+      "secret": "tripplanner-backend-secret"
+    }
+  ],
+  "users": [
+    {
+      "username": "traveler1",
+      "enabled": true,
+      "email": "traveler1@example.com",
+      "firstName": "Alice",
+      "lastName": "Smith",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "USER"
+      ]
+    },
+    {
+      "username": "traveler2",
+      "enabled": true,
+      "email": "traveler2@example.com",
+      "firstName": "Bob",
+      "lastName": "Jones",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "USER"
+      ]
+    },
+    {
+      "username": "admin_user",
+      "enabled": true,
+      "email": "admin@tripplanner.com",
+      "firstName": "Super",
+      "lastName": "Admin",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN",
+        "USER"
+      ]
+    }
+  ]
+}

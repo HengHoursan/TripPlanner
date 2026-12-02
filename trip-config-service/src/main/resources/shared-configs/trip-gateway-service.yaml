@@ -1,0 +1,41 @@
+# Gateway Service centralized configuration
+server:
+  port: 8080
+
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # 1. Trip Domain & Public Catalog API route
+        - id: trip-api-route
+          uri: lb://trip-api
+          predicates:
+            - Path=/api/v1/trips/**, /api/v1/catalog/**
+
+        # 2. File Storage API route
+        - id: trip-file-service-route
+          uri: lb://trip-file-service
+          predicates:
+            - Path=/api/v1/files/**
+
+        # 3. Keycloak Auth passthrough route
+        - id: keycloak-auth-route
+          uri: http://${KEYCLOAK_HOST:localhost}:${KEYCLOAK_PORT:8180}
+          predicates:
+            - Path=/realms/**, /resources/**, /robots.txt
+
+  # Keycloak JWT verification at the Edge
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${KEYCLOAK_JWK_SET_URI:http://localhost:8180/realms/tripplanner/protocol/openid-connect/certs}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://${EUREKA_HOST:localhost}:8761/eureka/
