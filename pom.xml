@@ -13,6 +13,7 @@
 
     <modules>
         <module>trip-parent-starter</module>
+        <module>common-service</module>
         <module>trip-discovery-service</module>
         <module>trip-config-service</module>
         <module>trip-gateway-service</module>

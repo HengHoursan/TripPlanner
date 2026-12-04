@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 /**
  * API response representation of a travel style catalog entry.
@@ -17,7 +18,8 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class TravelStyleResponse {
 
-    private String id;
+    private UUID id;
+    private String code;
     private String name;
     private BigDecimal roomPerNight;
     private BigDecimal foodPerPersonPerDay;
@@ -30,6 +32,7 @@ public class TravelStyleResponse {
         }
         return TravelStyleResponse.builder()
                 .id(style.getId())
+                .code(style.getCode())
                 .name(style.getName())
                 .roomPerNight(style.getRoomPerNight())
                 .foodPerPersonPerDay(style.getFoodPerPersonPerDay())

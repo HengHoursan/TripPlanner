@@ -20,9 +20,9 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class TravelStyleRequest {
 
-    @NotBlank(message = "Travel style key (id) is required")
+    @NotBlank(message = "Travel style key (code) is required")
     @Size(max = 20, message = "Travel style key must not exceed 20 characters")
-    private String id;
+    private String code;
 
     @NotBlank(message = "Travel style name is required")
     @Size(max = 50, message = "Travel style name must not exceed 50 characters")

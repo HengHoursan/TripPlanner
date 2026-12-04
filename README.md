@@ -14,10 +14,10 @@ TripPlanner/
 ├── mvnw / mvnw.cmd / .mvn/                    # Single build wrapper
 ├── docs/                                      # Master architectural documentation & ERDs
 │
-├── trip-parent-starter/                       # ⭐ Shared starter & common libraries
-│   ├── common-service/
-│   │   ├── common-share-service/              # DTOs, Event contracts, UserSummaryDTO
-│   │   └── common-lib-service/                # SecurityUtils, Keycloak JWT converter, GlobalExceptionHandler
+├── trip-parent-starter/                       # ⭐ Parent BOM, Spring Boot/Cloud versions & plugins
+├── common-service/                            # 🧩 Shared Java libraries across microservices
+│   ├── common-share-service/                  # BaseEntity, DTOs, ApiResponse, Event contracts
+│   └── common-lib-service/                    # SecurityUtils, Keycloak JWT converter, GlobalExceptionHandler, DI configs
 │
 ├── trip-discovery-service/                    # 🧭 Netflix Eureka Server (:8761)
 ├── trip-config-service/                       # ⚙️ Spring Cloud Config Server (:8888)

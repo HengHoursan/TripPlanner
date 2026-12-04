@@ -3,3 +3,7 @@ databaseChangeLog:
       file: db/changelog/changes/001-initial-trip-schema.yaml
   - include:
       file: db/changelog/changes/002-create-travel-styles-table.yaml
+  - include:
+      file: db/changelog/changes/003-add-audit-columns.yaml
+  - include:
+      file: db/changelog/changes/004-create-destination-provinces-table.yaml

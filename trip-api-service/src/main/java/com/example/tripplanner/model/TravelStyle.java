@@ -1,14 +1,14 @@
 package com.example.tripplanner.model;
 
+import com.example.common.model.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
 
@@ -19,14 +19,13 @@ import java.math.BigDecimal;
 @Table(name = "travel_styles")
 @Getter
 @Setter
-@Builder
+@SuperBuilder
 @NoArgsConstructor
 @AllArgsConstructor
-public class TravelStyle {
+public class TravelStyle extends BaseEntity {
 
-    @Id
-    @Column(length = 20)
-    private String id;
+    @Column(nullable = false, unique = true, length = 20)
+    private String code;
 
     @Column(nullable = false, length = 50)
     private String name;

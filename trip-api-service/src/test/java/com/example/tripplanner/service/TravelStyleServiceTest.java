@@ -14,6 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -33,7 +34,8 @@ class TravelStyleServiceTest {
     @Test
     void getAllTravelStylesReturnsMappedOrderedList() {
         TravelStyle budget = TravelStyle.builder()
-                .id("budget")
+                .id(UUID.randomUUID())
+                .code("budget")
                 .name("Budget")
                 .roomPerNight(new BigDecimal("14.00"))
                 .foodPerPersonPerDay(new BigDecimal("9.00"))
@@ -41,7 +43,8 @@ class TravelStyleServiceTest {
                 .description("Guesthouse, street food, shared tuk-tuks")
                 .build();
         TravelStyle mid = TravelStyle.builder()
-                .id("mid")
+                .id(UUID.randomUUID())
+                .code("mid")
                 .name("Comfort")
                 .roomPerNight(new BigDecimal("38.00"))
                 .foodPerPersonPerDay(new BigDecimal("20.00"))
@@ -54,42 +57,43 @@ class TravelStyleServiceTest {
         List<TravelStyleResponse> result = travelStyleService.getAllTravelStyles();
 
         assertThat(result).hasSize(2);
-        assertThat(result.get(0).getId()).isEqualTo("budget");
-        assertThat(result.get(1).getId()).isEqualTo("mid");
+        assertThat(result.get(0).getCode()).isEqualTo("budget");
+        assertThat(result.get(1).getCode()).isEqualTo("mid");
         assertThat(result.get(1).getRoomPerNight()).isEqualByComparingTo("38.00");
     }
 
     @Test
-    void getTravelStyleByIdNormalizesKeyAndReturnsStyle() {
+    void getTravelStyleByCodeNormalizesKeyAndReturnsStyle() {
         TravelStyle mid = TravelStyle.builder()
-                .id("mid")
+                .id(UUID.randomUUID())
+                .code("mid")
                 .name("Comfort")
                 .roomPerNight(new BigDecimal("38.00"))
                 .foodPerPersonPerDay(new BigDecimal("20.00"))
                 .localRidesPerDay(new BigDecimal("12.00"))
                 .description("3-star hotel, local restaurants, private tuk-tuk")
                 .build();
-        when(travelStyleRepository.findById("mid")).thenReturn(Optional.of(mid));
+        when(travelStyleRepository.findByCode("mid")).thenReturn(Optional.of(mid));
 
-        TravelStyleResponse response = travelStyleService.getTravelStyleById("  MID ");
+        TravelStyleResponse response = travelStyleService.getTravelStyleByCode("  MID ");
 
-        assertThat(response.getId()).isEqualTo("mid");
+        assertThat(response.getCode()).isEqualTo("mid");
         assertThat(response.getName()).isEqualTo("Comfort");
     }
 
     @Test
-    void getTravelStyleByIdThrowsNotFoundWhenMissing() {
-        when(travelStyleRepository.findById("unknown")).thenReturn(Optional.empty());
+    void getTravelStyleByCodeThrowsNotFoundWhenMissing() {
+        when(travelStyleRepository.findByCode("unknown")).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> travelStyleService.getTravelStyleById("unknown"))
+        assertThatThrownBy(() -> travelStyleService.getTravelStyleByCode("unknown"))
                 .isInstanceOf(ResourceNotFoundException.class)
                 .hasMessageContaining("unknown");
     }
 
     @Test
-    void createTravelStyleNormalizesKeyAndSaves() {
+    void createTravelStyleNormalizesCodeAndSaves() {
         TravelStyleRequest request = TravelStyleRequest.builder()
-                .id(" LUX ")
+                .code(" LUX ")
                 .name(" Premium ")
                 .roomPerNight(new BigDecimal("95.00"))
                 .foodPerPersonPerDay(new BigDecimal("42.00"))
@@ -97,21 +101,21 @@ class TravelStyleServiceTest {
                 .description(" 4-5 star hotel, nice dining, private car ")
                 .build();
 
-        when(travelStyleRepository.existsById("lux")).thenReturn(false);
+        when(travelStyleRepository.existsByCode("lux")).thenReturn(false);
         when(travelStyleRepository.save(any(TravelStyle.class))).thenAnswer(inv -> inv.getArgument(0));
 
         TravelStyleResponse response = travelStyleService.createTravelStyle(request);
 
-        assertThat(response.getId()).isEqualTo("lux");
+        assertThat(response.getCode()).isEqualTo("lux");
         assertThat(response.getName()).isEqualTo("Premium");
         assertThat(response.getDescription()).isEqualTo("4-5 star hotel, nice dining, private car");
         verify(travelStyleRepository).save(any(TravelStyle.class));
     }
 
     @Test
-    void createTravelStyleRejectsDuplicateKey() {
+    void createTravelStyleRejectsDuplicateCode() {
         TravelStyleRequest request = TravelStyleRequest.builder()
-                .id("budget")
+                .code("budget")
                 .name("Budget")
                 .roomPerNight(new BigDecimal("14.00"))
                 .foodPerPersonPerDay(new BigDecimal("9.00"))
@@ -119,7 +123,7 @@ class TravelStyleServiceTest {
                 .description("Duplicate")
                 .build();
 
-        when(travelStyleRepository.existsById("budget")).thenReturn(true);
+        when(travelStyleRepository.existsByCode("budget")).thenReturn(true);
 
         assertThatThrownBy(() -> travelStyleService.createTravelStyle(request))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -129,7 +133,8 @@ class TravelStyleServiceTest {
     @Test
     void updateTravelStyleUpdatesFieldsAndSaves() {
         TravelStyle existing = TravelStyle.builder()
-                .id("mid")
+                .id(UUID.randomUUID())
+                .code("mid")
                 .name("Comfort")
                 .roomPerNight(new BigDecimal("38.00"))
                 .foodPerPersonPerDay(new BigDecimal("20.00"))
@@ -137,7 +142,7 @@ class TravelStyleServiceTest {
                 .description("Old description")
                 .build();
         TravelStyleRequest update = TravelStyleRequest.builder()
-                .id("mid")
+                .code("mid")
                 .name("Comfort Plus")
                 .roomPerNight(new BigDecimal("45.00"))
                 .foodPerPersonPerDay(new BigDecimal("24.00"))
@@ -145,7 +150,7 @@ class TravelStyleServiceTest {
                 .description("Updated description")
                 .build();
 
-        when(travelStyleRepository.findById("mid")).thenReturn(Optional.of(existing));
+        when(travelStyleRepository.findByCode("mid")).thenReturn(Optional.of(existing));
         when(travelStyleRepository.save(any(TravelStyle.class))).thenAnswer(inv -> inv.getArgument(0));
 
         TravelStyleResponse response = travelStyleService.updateTravelStyle("mid", update);
@@ -157,8 +162,8 @@ class TravelStyleServiceTest {
 
     @Test
     void deleteTravelStyleDeletesExistingRecord() {
-        TravelStyle existing = TravelStyle.builder().id("budget").build();
-        when(travelStyleRepository.findById("budget")).thenReturn(Optional.of(existing));
+        TravelStyle existing = TravelStyle.builder().id(UUID.randomUUID()).code("budget").build();
+        when(travelStyleRepository.findByCode("budget")).thenReturn(Optional.of(existing));
 
         travelStyleService.deleteTravelStyle("budget");
 

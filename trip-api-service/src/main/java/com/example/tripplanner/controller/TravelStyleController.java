@@ -36,10 +36,10 @@ public class TravelStyleController {
         return ResponseEntity.ok(ApiResponse.ok(travelStyleService.getAllTravelStyles()));
     }
 
-    @Operation(summary = "Get travel style by key", description = "Fetches a travel style tier by key (e.g., budget, mid, lux).")
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<TravelStyleResponse>> getTravelStyleById(@PathVariable String id) {
-        return ResponseEntity.ok(ApiResponse.ok(travelStyleService.getTravelStyleById(id)));
+    @Operation(summary = "Get travel style by code", description = "Fetches a travel style tier by code (e.g., budget, mid, lux).")
+    @GetMapping("/{code}")
+    public ResponseEntity<ApiResponse<TravelStyleResponse>> getTravelStyleByCode(@PathVariable String code) {
+        return ResponseEntity.ok(ApiResponse.ok(travelStyleService.getTravelStyleByCode(code)));
     }
 
     @Operation(summary = "Create a travel style", description = "Admin-only endpoint to register a new travel style tier.")
@@ -54,19 +54,19 @@ public class TravelStyleController {
 
     @Operation(summary = "Update a travel style", description = "Admin-only endpoint to update rates or description for a travel style tier.")
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("/{id}")
+    @PutMapping("/{code}")
     public ResponseEntity<ApiResponse<TravelStyleResponse>> updateTravelStyle(
-            @PathVariable String id,
+            @PathVariable String code,
             @Valid @RequestBody TravelStyleRequest request) {
-        TravelStyleResponse response = travelStyleService.updateTravelStyle(id, request);
+        TravelStyleResponse response = travelStyleService.updateTravelStyle(code, request);
         return ResponseEntity.ok(ApiResponse.ok(response, "Travel style updated successfully"));
     }
 
     @Operation(summary = "Delete a travel style", description = "Admin-only endpoint to delete a travel style tier.")
     @PreAuthorize("hasRole('ADMIN')")
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> deleteTravelStyle(@PathVariable String id) {
-        travelStyleService.deleteTravelStyle(id);
+    @DeleteMapping("/{code}")
+    public ResponseEntity<ApiResponse<Void>> deleteTravelStyle(@PathVariable String code) {
+        travelStyleService.deleteTravelStyle(code);
         return ResponseEntity.ok(ApiResponse.ok(null, "Travel style deleted successfully"));
     }
 }

@@ -7,6 +7,7 @@
         <groupId>com.example</groupId>
         <artifactId>trip-parent-starter</artifactId>
         <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../trip-parent-starter</relativePath>
     </parent>
 
     <artifactId>common-service</artifactId>
